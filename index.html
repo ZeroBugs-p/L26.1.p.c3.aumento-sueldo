@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Trabajador</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Gestión de Trabajador</h2>
+    <button id="body_btNuevoTrabajador">Nuevo Trabajador</button>
+    <hr>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align: left;">Resultados de los Trabajadors</th>
+        </tr>
+      </thead>
+      <tbody id="body_Trabajador">
+      </tbody>
+    </table>
+    <hr>
+     <div>
+      <strong>cantidad de Trabajadores procesados:</strong> <span id="body_lblCantidadTrabajador"></span>
+    </div>
+    <div>
+      <strong>ultimo nuevo sueldo registrado:</strong> <span id="body_lblultimoSueldo"></span>
+    </div>
+    <div>
+      <strong>cedula del mayor nuevo sueldo:</strong> <span id="body_lblcedulaSueldoSuperiorUltimo"></span>
+    </div>
+  </section>
+   
+     <div><strong>procesos usados: forEach, push, leght</div>
+
+  <section id="Trabajador" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="Trabajador_lblTrabajador">Procesar Trabajador</h5>
+    <div>
+      <label>Cedula:
+        <input type="text" id="Trabajador_inCedula" placeholder="Ej: 32306869">
+      </label>
+    </div>
+     <div>
+      <label>sueldo:
+        <input type="text" id="Trabajador_inSueldo" placeholder="Ej: 350'">
+      </label>
+    </div>
+    
+    <div>
+      <label>tipo:
+        <input type="number" id="Trabajador_inTipo" placeholder="Ej: 1= obrero 2= administrativo">
+      </label>
+    </div>
+    <br>
+    <button id="Trabajador_btCancelar">Cancelar</button>
+    <button id="Trabajador_btAceptar">Aceptar</button>
+  </section>
+
+ <script type="module">
+  import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+  import Cl_cTrabajador from "./dist/controllers/Cl_cTrabajador.js";
+  import Cl_vEmpresa from "./dist/views/Cl_vEmpresa.js";
+  import Cl_vTrabajador from "./dist/views/Cl_vTrabajador.js";
+
+  const vistaEmpresa = new Cl_vEmpresa();
+  const vistaTrabajador = new Cl_vTrabajador();
+
+  const controladorTrabajador = new Cl_cTrabajador(vistaTrabajador);
+  
+  new Cl_cEmpresa(vistaEmpresa, controladorTrabajador);
+</script>
